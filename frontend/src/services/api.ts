@@ -2,7 +2,22 @@
  * API service for making HTTP requests to the backend
  */
 import axios from 'axios';
-import type { AuthTokens, User, Scorecard, CEOScorecard, Interview, LeadershipAssessment, PowerScore } from '@/types';
+import type {
+  AuthTokens,
+  User,
+  Scorecard,
+  CEOScorecard,
+  Interview,
+  LeadershipAssessment,
+  PowerScore,
+  Candidate,
+  IdealTeamPlayerAssessment,
+  IdealTeamPlayerQuestions,
+  IdealTeamPlayerInsights,
+  CoreValuesAssessment,
+  CoreValuesQuestions,
+  CoreValuesInsights,
+} from '@/types';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
@@ -202,6 +217,123 @@ export const powerScoresAPI = {
   getWeakestLink: async (id: string) => {
     const response = await api.get(`/api/v1/power-scores/${id}/weakest-link`);
     return response.data;
+  },
+};
+
+// Candidates API
+export const candidatesAPI = {
+  list: async (): Promise<Candidate[]> => {
+    const response = await api.get('/api/v1/candidates');
+    return response.data;
+  },
+
+  get: async (id: string): Promise<Candidate> => {
+    const response = await api.get(`/api/v1/candidates/${id}`);
+    return response.data;
+  },
+
+  create: async (data: Partial<Candidate>): Promise<Candidate> => {
+    const response = await api.post('/api/v1/candidates', data);
+    return response.data;
+  },
+
+  update: async (id: string, data: Partial<Candidate>): Promise<Candidate> => {
+    const response = await api.put(`/api/v1/candidates/${id}`, data);
+    return response.data;
+  },
+
+  delete: async (id: string): Promise<void> => {
+    await api.delete(`/api/v1/candidates/${id}`);
+  },
+};
+
+// Ideal Team Player (Lencioni) Assessments API
+export const idealTeamPlayerAPI = {
+  getQuestions: async (): Promise<IdealTeamPlayerQuestions> => {
+    const response = await api.get('/api/v1/assessments/ideal-team-player/questions');
+    return response.data.questions;
+  },
+
+  list: async (candidateId?: string): Promise<IdealTeamPlayerAssessment[]> => {
+    const params = candidateId ? { candidate_id: candidateId } : {};
+    const response = await api.get('/api/v1/assessments/ideal-team-player', { params });
+    return response.data;
+  },
+
+  get: async (id: string): Promise<IdealTeamPlayerAssessment> => {
+    const response = await api.get(`/api/v1/assessments/ideal-team-player/${id}`);
+    return response.data;
+  },
+
+  create: async (data: {
+    candidate_id: string;
+    assessment_type: string;
+    assessor_name?: string;
+    notes?: string;
+    virtue_ratings: {
+      virtue: string;
+      question_id: string;
+      question_text: string;
+      response_value: number;
+      evidence?: string;
+    }[];
+  }): Promise<IdealTeamPlayerAssessment> => {
+    const response = await api.post('/api/v1/assessments/ideal-team-player', data);
+    return response.data;
+  },
+
+  getInsights: async (id: string): Promise<IdealTeamPlayerInsights> => {
+    const response = await api.get(`/api/v1/assessments/ideal-team-player/${id}/insights`);
+    return response.data;
+  },
+
+  delete: async (id: string): Promise<void> => {
+    await api.delete(`/api/v1/assessments/ideal-team-player/${id}`);
+  },
+};
+
+// Core Values Assessments API
+export const coreValuesAPI = {
+  getQuestions: async (): Promise<CoreValuesQuestions> => {
+    const response = await api.get('/api/v1/assessments/core-values/questions');
+    return response.data.questions;
+  },
+
+  list: async (candidateId?: string): Promise<CoreValuesAssessment[]> => {
+    const params = candidateId ? { candidate_id: candidateId } : {};
+    const response = await api.get('/api/v1/assessments/core-values', { params });
+    return response.data;
+  },
+
+  get: async (id: string): Promise<CoreValuesAssessment> => {
+    const response = await api.get(`/api/v1/assessments/core-values/${id}`);
+    return response.data;
+  },
+
+  create: async (data: {
+    candidate_id: string;
+    assessment_type: string;
+    assessor_name?: string;
+    notes?: string;
+    value_ratings: {
+      value: string;
+      question_id: string;
+      question_text: string;
+      response_value: number;
+      evidence?: string;
+    }[];
+  }): Promise<CoreValuesAssessment> => {
+    const response = await api.post('/api/v1/assessments/core-values', data);
+    return response.data;
+  },
+
+  getInsights: async (id: string): Promise<CoreValuesInsights> => {
+    const response = await api.get(`/api/v1/assessments/core-values/${id}/insights`);
+    return response.data;
+  },
+
+  delete: async (id: string): Promise<void> => {
+    await api.delete(`/api/v1/assessments/core-values/${id}`);
   },
 };
 

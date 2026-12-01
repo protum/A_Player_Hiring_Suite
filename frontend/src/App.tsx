@@ -6,6 +6,9 @@ import CEOScorecards from '@/pages/CEOScorecards'
 import Interviews from '@/pages/Interviews'
 import LeadershipAssessments from '@/pages/LeadershipAssessments'
 import PowerScores from '@/pages/PowerScores'
+import Candidates from '@/pages/Candidates'
+import IdealTeamPlayer from '@/pages/IdealTeamPlayer'
+import CoreValues from '@/pages/CoreValues'
 import Layout from '@/components/Layout'
 
 function App() {
@@ -81,6 +84,42 @@ function App() {
             isAuthenticated ? (
               <Layout>
                 <PowerScores />
+              </Layout>
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route
+          path="/candidates"
+          element={
+            isAuthenticated ? (
+              <Layout>
+                <Candidates />
+              </Layout>
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route
+          path="/ideal-team-player"
+          element={
+            isAuthenticated ? (
+              <Layout>
+                <IdealTeamPlayer />
+              </Layout>
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route
+          path="/core-values"
+          element={
+            isAuthenticated ? (
+              <Layout>
+                <CoreValues />
               </Layout>
             ) : (
               <Navigate to="/login" replace />
