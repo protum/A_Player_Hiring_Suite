@@ -24,6 +24,7 @@ The **A-Player Hiring Suite** is a production-ready SaaS platform that integrate
 3. **Foolproof Hiring** - Evidence-based candidate evaluation
 4. **The CEO Next Door** - 4 CEO behaviors framework
 5. **Power Score** - Executive effectiveness formula (P × W × R)
+6. **The Ideal Team Player** - Patrick Lencioni's Humble, Hungry, Smart framework + Core Values cultural fit assessment
 
 This suite enables organizations to:
 - Create role scorecards with clear missions and outcomes
@@ -31,6 +32,7 @@ This suite enables organizations to:
 - Assess executives on the 4 CEO behaviors
 - Calculate executive effectiveness using Power Score
 - Generate comprehensive CEO performance scorecards
+- Evaluate cultural fit with Ideal Team Player and Core Values assessments
 
 ---
 
@@ -152,6 +154,24 @@ Assess executives on **The 4 CEO Behaviors**:
 - CEOs (view own)
 - Executive coaches
 - HR managers
+
+### 6. Ideal Team Player & Core Values Assessments (Lencioni)
+**Cultural fit evaluation for candidates**
+
+#### Ideal Team Player Assessment
+- 24 research-based questions across the three virtues: **Humble, Hungry, Smart**
+- Automatic categorization into Lencioni's 8 profiles (Ideal Team Player, Skillful Politician, Lovable Slacker, Accidental Mess-Maker, Pawn, Bulldozer, Charmer, Ideal Mismatch)
+- Hiring recommendations and development guidance per profile
+
+#### Core Values Assessment
+- 40 questions across five organizational values: Personal Growth, Harmonious Relationships, Problem Solving, Positive Impact, Financial Stewardship
+- 0-100 alignment scoring with Strong/Good/Partial/Poor fit ratings
+- Strongest/weakest value identification and onboarding focus recommendations
+
+**Supporting features**:
+- Candidate registry (subjects of all cultural assessments)
+- Question banks served by the API
+- Question-level evidence capture
 
 ---
 
@@ -324,6 +344,32 @@ GET  /api/v1/ceo-scorecards/{id}/excellence-index  - Get excellence index
 GET  /api/v1/ceo-scorecards/{id}/recommendations   - Get recommendations
 ```
 
+### Candidate Endpoints
+```
+GET    /api/v1/candidates          - List candidates
+POST   /api/v1/candidates          - Create candidate
+GET    /api/v1/candidates/{id}     - Get candidate
+PUT    /api/v1/candidates/{id}     - Update candidate
+DELETE /api/v1/candidates/{id}     - Delete candidate
+```
+
+### Cultural Assessment Endpoints (Lencioni)
+```
+GET    /api/v1/assessments/ideal-team-player/questions       - Get question bank
+GET    /api/v1/assessments/ideal-team-player                 - List assessments
+POST   /api/v1/assessments/ideal-team-player                 - Create assessment (auto-scored + categorized)
+GET    /api/v1/assessments/ideal-team-player/{id}            - Get assessment
+GET    /api/v1/assessments/ideal-team-player/{id}/insights   - Get insights and recommendations
+DELETE /api/v1/assessments/ideal-team-player/{id}            - Delete assessment
+
+GET    /api/v1/assessments/core-values/questions             - Get question bank
+GET    /api/v1/assessments/core-values                       - List assessments
+POST   /api/v1/assessments/core-values                       - Create assessment (auto-scored + alignment rating)
+GET    /api/v1/assessments/core-values/{id}                  - Get assessment
+GET    /api/v1/assessments/core-values/{id}/insights         - Get insights and recommendations
+DELETE /api/v1/assessments/core-values/{id}                  - Delete assessment
+```
+
 **Interactive API Documentation**: Visit `http://localhost:8000/api/v1/docs` when running the backend.
 
 ---
@@ -368,6 +414,11 @@ GET  /api/v1/ceo-scorecards/{id}/recommendations   - Get recommendations
 - `ceo_power_scores` - CEO Power Score metrics
 - `ceo_operating_metrics` - CEO operating performance
 - `ceo_recommendations` - Development recommendations
+- `candidates` - People being assessed for roles
+- `ideal_team_player_assessments` - Lencioni virtue assessments
+- `ideal_team_player_virtue_ratings` - Question-level virtue ratings
+- `core_values_assessments` - Organizational values alignment
+- `core_value_ratings` - Question-level value ratings
 
 For detailed schema, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -473,6 +524,7 @@ npm run test:coverage
 3. **Foolproof Hiring** - Bradford D. Smart
 4. **The CEO Next Door** - Elena L. Botelho & Kim R. Powell
 5. **Power Score** - Effective executive assessment
+6. **The Ideal Team Player** - Patrick Lencioni
 
 ### Research Foundations
 - 10-year CEO Genome Project
@@ -510,6 +562,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Geoff Smart & Randy Street (Who: The A Method)
 - Bradford D. Smart (Topgrading)
 - Elena L. Botelho & Kim R. Powell (The CEO Next Door)
+- Patrick Lencioni (The Ideal Team Player)
 - ghSMART & Company (CEO Genome Project)
 
 ---
@@ -530,7 +583,7 @@ For support, questions, or feature requests:
 - [ ] Machine learning candidate predictions
 - [ ] Mobile applications (iOS/Android)
 - [ ] Slack/Teams integrations
-- [ ] Advanced PDF templates
+- [ ] PDF export for Ideal Team Player and Core Values reports
 - [ ] Multi-language support
 
 ### Version 1.2 (Planned)
