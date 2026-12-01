@@ -196,7 +196,7 @@ Assess executives on **The 4 CEO Behaviors**:
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/protum/A_Player_Hiring_Suite.git
 cd A_Player_Hiring_Suite
 
 # Start all services
@@ -517,8 +517,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📧 Support
 
 For support, questions, or feature requests:
-- **Issues**: [GitHub Issues](https://github.com/yourusername/a-player-hiring-suite/issues)
-- **Email**: support@aplayer-hiring-suite.com
+- **Issues**: [GitHub Issues](https://github.com/protum/A_Player_Hiring_Suite/issues)
+- **Email**: successuganda@gmail.com
 - **Documentation**: [Full Documentation](docs/)
 
 ---
