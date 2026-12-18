@@ -33,6 +33,7 @@ This suite enables organizations to:
 - Calculate executive effectiveness using Power Score
 - Generate comprehensive CEO performance scorecards
 - Evaluate cultural fit with Ideal Team Player and Core Values assessments
+- Export any scorecard, interview, or assessment as a polished PDF report
 
 > 🇺🇬 **Hiring in Uganda?** See the [Uganda HR Contextualization Guide](docs/UGANDA_HR_GUIDE.md) — it adapts all six frameworks to Ugandan law (Employment Act, NSSF, PAYE, data protection), sourcing channels, reference-checking realities, UGX compensation, and workplace culture.
 
@@ -175,6 +176,10 @@ Assess executives on **The 4 CEO Behaviors**:
 - Question banks served by the API
 - Question-level evidence capture
 
+### 7. PDF Report Exports
+- Branded PDF reports for every major entity: role scorecards, Topgrading interview reports (career history, TORC, red flags, reference checks), CEO behaviors assessments, Power Score assessments, Ideal Team Player and Core Values reports
+- Downloadable directly from the API (`/api/v1/exports/...`)
+
 ---
 
 ## 🛠 Tech Stack
@@ -187,6 +192,7 @@ Assess executives on **The 4 CEO Behaviors**:
 - **Migrations**: Alembic
 - **Authentication**: JWT (python-jose)
 - **Password Hashing**: Passlib + bcrypt
+- **PDF Generation**: ReportLab
 - **Testing**: Pytest + pytest-asyncio
 
 ### Frontend
@@ -371,6 +377,18 @@ GET    /api/v1/assessments/core-values/{id}                  - Get assessment
 GET    /api/v1/assessments/core-values/{id}/insights         - Get insights and recommendations
 DELETE /api/v1/assessments/core-values/{id}                  - Delete assessment
 ```
+
+### PDF Export Endpoints
+```
+GET  /api/v1/exports/scorecards/{id}/pdf                    - A-Method scorecard report
+GET  /api/v1/exports/interviews/{id}/pdf                    - Topgrading interview report
+GET  /api/v1/exports/leadership/{id}/pdf                    - CEO behaviors assessment report
+GET  /api/v1/exports/power-scores/{id}/pdf                  - Power Score report
+GET  /api/v1/exports/assessments/ideal-team-player/{id}/pdf - Ideal Team Player report
+GET  /api/v1/exports/assessments/core-values/{id}/pdf       - Core Values report
+```
+
+All export endpoints return `application/pdf` downloads and require authentication.
 
 **Interactive API Documentation**: Visit `http://localhost:8000/api/v1/docs` when running the backend.
 
@@ -588,7 +606,7 @@ For support, questions, or feature requests:
 - [ ] Machine learning candidate predictions
 - [ ] Mobile applications (iOS/Android)
 - [ ] Slack/Teams integrations
-- [ ] PDF export for Ideal Team Player and Core Values reports
+- [x] PDF export for Ideal Team Player and Core Values reports
 - [ ] Multi-language support
 
 ### Version 1.2 (Planned)
