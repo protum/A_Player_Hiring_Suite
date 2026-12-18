@@ -12,6 +12,7 @@ from app.api.v1.endpoints import (
     ceo_scorecards,
     candidates,
     lencioni,
+    exports,
 )
 
 api_router = APIRouter()
@@ -25,3 +26,4 @@ api_router.include_router(power_scores.router, prefix="/power-scores", tags=["Po
 api_router.include_router(ceo_scorecards.router, prefix="/ceo-scorecards", tags=["CEO Scorecards"])
 api_router.include_router(candidates.router, prefix="/candidates", tags=["Candidates"])
 api_router.include_router(lencioni.router, prefix="/assessments", tags=["Cultural Assessments"])
+api_router.include_router(exports.router, prefix="/exports", tags=["PDF Exports"])
