@@ -193,3 +193,144 @@ export interface PowerScore {
   total_power_score?: number;
   weakest_dimension?: string;
 }
+
+// ---------------------------------------------------------------------------
+// Candidates
+// ---------------------------------------------------------------------------
+
+export interface Candidate {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email?: string;
+  phone?: string;
+  current_title?: string;
+  linkedin_url?: string;
+  organization_id: string;
+  created_by_id: string;
+  created_at: string;
+  updated_at: string;
+}
+
+// ---------------------------------------------------------------------------
+// Ideal Team Player (Lencioni) assessments
+// ---------------------------------------------------------------------------
+
+export interface AssessmentQuestion {
+  id: string;
+  text: string;
+}
+
+export type IdealTeamPlayerQuestions = Record<'humble' | 'hungry' | 'smart', AssessmentQuestion[]>;
+
+export interface VirtueRating {
+  id: string;
+  assessment_id: string;
+  virtue: 'humble' | 'hungry' | 'smart';
+  question_id: string;
+  question_text: string;
+  response_value: number;
+  evidence?: string;
+}
+
+export type IdealTeamPlayerCategory =
+  | 'ideal_team_player'
+  | 'accidental_mess_maker'
+  | 'lovable_slacker'
+  | 'skillful_politician'
+  | 'pawn'
+  | 'bulldozer'
+  | 'charmer'
+  | 'ideal_mismatch';
+
+export interface IdealTeamPlayerAssessment {
+  id: string;
+  candidate_id: string;
+  assessor_id?: string;
+  assessment_date: string;
+  assessment_type: string;
+  assessor_name?: string;
+  humble_score: number;
+  hungry_score: number;
+  smart_score: number;
+  overall_score: number;
+  category?: IdealTeamPlayerCategory;
+  notes?: string;
+  created_at: string;
+  virtue_ratings?: VirtueRating[];
+}
+
+export interface IdealTeamPlayerInsights {
+  assessment_id: string;
+  category: string;
+  scores: {
+    humble: number;
+    hungry: number;
+    smart: number;
+    overall: number;
+  };
+  insights: {
+    label: string;
+    description: string;
+    hiring_recommendation: string;
+    development: string;
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Core Values assessments
+// ---------------------------------------------------------------------------
+
+export type CoreValueKey =
+  | 'personal_growth'
+  | 'harmonious_relationships'
+  | 'problem_solving'
+  | 'positive_impact'
+  | 'financial_stewardship';
+
+export type CoreValuesQuestions = Record<CoreValueKey, AssessmentQuestion[]>;
+
+export interface CoreValueRating {
+  id: string;
+  assessment_id: string;
+  value: CoreValueKey;
+  question_id: string;
+  question_text: string;
+  response_value: number;
+  evidence?: string;
+}
+
+export type CoreValuesAlignmentLevel = 'strong_fit' | 'good_fit' | 'partial_fit' | 'poor_fit';
+
+export interface CoreValuesAssessment {
+  id: string;
+  candidate_id: string;
+  assessor_id?: string;
+  assessment_date: string;
+  assessment_type: string;
+  assessor_name?: string;
+  personal_growth_score: number;
+  harmonious_relationships_score: number;
+  problem_solving_score: number;
+  positive_impact_score: number;
+  financial_stewardship_score: number;
+  overall_alignment_score: number;
+  alignment_level?: CoreValuesAlignmentLevel;
+  notes?: string;
+  created_at: string;
+  value_ratings?: CoreValueRating[];
+}
+
+export interface CoreValuesInsights {
+  assessment_id: string;
+  alignment_level: string;
+  scores: Record<string, number>;
+  insights: {
+    label: string;
+    description: string;
+    hiring_recommendation: string;
+    onboarding_focus: string;
+    strongest_value?: { name: string; score: number };
+    weakest_value?: { name: string; score: number };
+  };
+}

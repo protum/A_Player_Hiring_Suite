@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Home, FileText, Users, Award, TrendingUp, BarChart } from 'lucide-react'
+import { Home, FileText, Users, Award, TrendingUp, BarChart, UserPlus, HeartHandshake, Compass } from 'lucide-react'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -29,7 +29,10 @@ export default function Layout({ children }: LayoutProps) {
             <NavLink to="/" icon={<Home size={20} />} label="Dashboard" />
             <NavLink to="/scorecards" icon={<FileText size={20} />} label="Scorecards" />
             <NavLink to="/ceo-scorecards" icon={<Award size={20} />} label="CEO Scorecards" />
+            <NavLink to="/candidates" icon={<UserPlus size={20} />} label="Candidates" />
             <NavLink to="/interviews" icon={<Users size={20} />} label="Interviews" />
+            <NavLink to="/ideal-team-player" icon={<HeartHandshake size={20} />} label="Team Player" />
+            <NavLink to="/core-values" icon={<Compass size={20} />} label="Core Values" />
             <NavLink to="/leadership" icon={<TrendingUp size={20} />} label="Leadership" />
             <NavLink to="/power-scores" icon={<BarChart size={20} />} label="Power Scores" />
           </nav>

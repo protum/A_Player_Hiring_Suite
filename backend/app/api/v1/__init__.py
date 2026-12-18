@@ -3,7 +3,16 @@ API v1 Router
 Combines all API endpoints
 """
 from fastapi import APIRouter
-from app.api.v1.endpoints import auth, scorecards, interviews, leadership, power_scores, ceo_scorecards
+from app.api.v1.endpoints import (
+    auth,
+    scorecards,
+    interviews,
+    leadership,
+    power_scores,
+    ceo_scorecards,
+    candidates,
+    lencioni,
+)
 
 api_router = APIRouter()
 
@@ -14,3 +23,5 @@ api_router.include_router(interviews.router, prefix="/interviews", tags=["Interv
 api_router.include_router(leadership.router, prefix="/leadership", tags=["Leadership Assessments"])
 api_router.include_router(power_scores.router, prefix="/power-scores", tags=["Power Scores"])
 api_router.include_router(ceo_scorecards.router, prefix="/ceo-scorecards", tags=["CEO Scorecards"])
+api_router.include_router(candidates.router, prefix="/candidates", tags=["Candidates"])
+api_router.include_router(lencioni.router, prefix="/assessments", tags=["Cultural Assessments"])
