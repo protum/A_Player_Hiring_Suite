@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![React](https://img.shields.io/badge/react-18+-blue.svg)
 
-**Comprehensive hiring and leadership assessment platform integrating five premier frameworks**
+**Comprehensive hiring and leadership assessment platform integrating six premier frameworks**
 
 [Features](#-features) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [Documentation](#-documentation)
 
@@ -17,7 +17,7 @@
 
 ## 📋 Overview
 
-The **A-Player Hiring Suite** is a production-ready SaaS platform that integrates five evidence-based hiring and leadership frameworks into a unified system:
+The **A-Player Hiring Suite** is a production-ready SaaS platform that integrates six evidence-based hiring and leadership frameworks into a unified system:
 
 1. **Who: The A Method for Hiring** - Scorecard-based hiring methodology
 2. **Topgrading** - Chronological in-depth structured interviews
@@ -33,6 +33,8 @@ This suite enables organizations to:
 - Calculate executive effectiveness using Power Score
 - Generate comprehensive CEO performance scorecards
 - Evaluate cultural fit with Ideal Team Player and Core Values assessments
+
+> 🇺🇬 **Hiring in Uganda?** See the [Uganda HR Contextualization Guide](docs/UGANDA_HR_GUIDE.md) — it adapts all six frameworks to Ugandan law (Employment Act, NSSF, PAYE, data protection), sourcing channels, reference-checking realities, UGX compensation, and workplace culture.
 
 ---
 
@@ -523,8 +525,11 @@ npm run test:coverage
 2. **Topgrading** - Bradford D. Smart
 3. **Foolproof Hiring** - Bradford D. Smart
 4. **The CEO Next Door** - Elena L. Botelho & Kim R. Powell
-5. **Power Score** - Effective executive assessment
+5. **Power Score** - Geoff Smart & Randy Street
 6. **The Ideal Team Player** - Patrick Lencioni
+
+### Uganda Context
+- **[Uganda HR Contextualization Guide](docs/UGANDA_HR_GUIDE.md)** - adapting all six frameworks to Ugandan employment law, statutory contributions, sourcing channels, reference-checking practice, UGX compensation, and workplace culture
 
 ### Research Foundations
 - 10-year CEO Genome Project
